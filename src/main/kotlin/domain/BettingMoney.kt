@@ -10,7 +10,6 @@ data class BettingMoney(val amount: Int) {
         }
     }
 
-    operator fun plus(other: BettingMoney) = BettingMoney(amount + other.amount)
-    operator fun minus(other: BettingMoney) = BettingMoney(amount - other.amount)
+    operator fun plus(other: Int) = BettingMoney(amount + other)
     operator fun times(other: Int) = BettingMoney(amount * other)
 }

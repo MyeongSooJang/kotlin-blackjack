@@ -6,4 +6,5 @@ object Constant {
     const val NAME_DELIMITER = ","
     const val DECK_CARD_COUNT = 52
     const val FIRST_CARD_COUNT = 2
+    const val BETTING_MONEY_MIN = 1000
 }
