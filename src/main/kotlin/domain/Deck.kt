@@ -1,7 +1,7 @@
 package domain
 
 class Deck() {
-    private val cards = createShuffledDeck()
+    private var cards = createShuffledDeck()
 
     private fun createShuffledDeck(): MutableList<Card> =
         Rank.entries.flatMap { rank ->
@@ -12,6 +12,10 @@ class Deck() {
 
     fun giveCard(): Card {
         return cards.removeAt(0)
+    }
+
+    fun resetDeck() {
+        cards = createShuffledDeck()
     }
 }
 
