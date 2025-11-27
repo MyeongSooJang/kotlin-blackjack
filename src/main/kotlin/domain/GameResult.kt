@@ -1,7 +1,7 @@
 package domain
 
-enum class GameResult(val value: Int) {
-    WINNER(1),
-    DRAW(0),
-    LOSER(-1)
+enum class GameResult(val value: String) {
+    WINNER("승리"),
+    DRAW("무승부"),
+    LOSER("패배");
 }

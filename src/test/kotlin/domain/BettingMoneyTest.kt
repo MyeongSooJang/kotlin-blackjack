@@ -6,7 +6,6 @@ import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.Test
 
 class BettingMoneyTest {
-
     @Test
     fun 정상적인_정수값을_입력하면_배팅금액이_생성이된다() {
         val input = 10000
@@ -72,11 +71,11 @@ class BettingMoneyTest {
     }
 
     @Test
-    fun 배팅금액끼리_곱하기가_가능하다() {
+    fun 배팅금액과_양의정수_곱하기가_가능하다() {
         val bettingMoney1 = BettingMoney(9000)
         val number = 3
 
         val result = bettingMoney1 * number
-        result.amount shouldBe 270000
+        result.amount shouldBe 27000
     }
 }

@@ -18,5 +18,3 @@ class Deck() {
         cards = createShuffledDeck()
     }
 }
-
-

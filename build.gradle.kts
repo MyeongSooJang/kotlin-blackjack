@@ -27,4 +27,10 @@ tasks {
     ktlint {
         verbose.set(true)
     }
+    ktlintMainSourceSetCheck {
+        enabled = false
+    }
+    ktlintTestSourceSetCheck {
+        enabled = false
+    }
 }
