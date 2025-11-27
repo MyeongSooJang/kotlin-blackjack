@@ -16,6 +16,5 @@ enum class Rank(val value: Int) {
     ACE(1);
 
     operator fun plus(rank: Rank): Int = value + rank.value
-
     operator fun plus(number: Int): Int = value + number
 }

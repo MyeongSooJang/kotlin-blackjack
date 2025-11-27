@@ -17,4 +17,8 @@ class Deck() {
     fun resetDeck() {
         cards = createShuffledDeck()
     }
+
+    fun size(): Int = cards.size
+
+    fun contain(card: Card): Boolean = cards.contains(card)
 }
