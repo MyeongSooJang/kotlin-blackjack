@@ -1,17 +1,13 @@
 package domain
 
-import constant.Constant.BLACKJACK_BUST_NUMBER
-
 data class PlusResult(var value: Int) {
     init {
         require(value > 0) {
             "Value must be positive"
         }
-
-        require(value <= BLACKJACK_BUST_NUMBER) {
-            "총 합이 21을 넘어 Bust 되었습니다"
-        }
     }
+
+    constructor(cards: MutableList<Card>) : this( cards.sumOf { it.rank.value }) {}
 
     fun compareToDealer(dealerResult: PlusResult): GameResult =
         when {
