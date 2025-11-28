@@ -19,10 +19,10 @@ class PlusResultTest {
     fun 정상적인_카드들의_합이_들어오면_합한_결과가_생성이_된다() {
         val heart5 = Card(shape = Shape.Heart, rank = Rank.FIVE)
         val spades6 = Card(shape = Shape.Spades, rank = Rank.SIX)
+        val result = heart5 + spades6
 
-        assertThatCode {
-            PlusResult(heart5 + spades6)
-        }.doesNotThrowAnyException()
+        assertThatCode{result is  PlusResult} shouldBe true
+        result.value shouldBe 11
     }
 
     @Test

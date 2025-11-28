@@ -4,5 +4,5 @@ data class Card(
     val shape: Shape,
     val rank: Rank
 ) {
-    operator fun plus(other: Card): Int = other.rank.value + this.rank.value
+    operator fun plus(other: Card): PlusResult = PlusResult(other.rank.value + this.rank.value)
 }
