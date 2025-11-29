@@ -1,6 +1,6 @@
 package domain
 
-enum class Rank(val value: Int) {
+enum class Rank(var value: Int) {
     TWO(2),
     THREE(3),
     FOUR(4),
@@ -17,4 +17,8 @@ enum class Rank(val value: Int) {
 
     operator fun plus(rank: Rank): Int = value + rank.value
     operator fun plus(number: Int): Int = value + number
+
+    fun changeAceValue() {
+        ACE.value = 11
+    }
 }
