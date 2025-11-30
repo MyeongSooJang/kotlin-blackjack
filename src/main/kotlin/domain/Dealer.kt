@@ -13,19 +13,9 @@ class Dealer
             "정상적인 댁을 받지 못했습니다"
         }
     }
-    fun dealToPlayer(): MutableList<Card> {
-        val firstCards = mutableListOf<Card>()
-        repeat(2) {
-            firstCards.add(deck.giveCard())
-        }
-        return firstCards
-    }
+    fun drawCard():Card = deck.giveCard()
 
-    fun dealToSelf() {
-        repeat(2) {
-            cards.add(deck.giveCard())
-        }
-    }
+    fun dealToSelf() = cards.add(deck.giveCard())
 
     fun showDealerPlusResult(): PlusResult {
         return PlusResult(cards)

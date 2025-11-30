@@ -10,9 +10,7 @@ class Deck() {
             }
         }.shuffled().toMutableList()
 
-    fun giveCard(): Card {
-        return cards.removeAt(0)
-    }
+    fun giveCard(): Card = cards.removeAt(0)
 
     fun resetDeck() {
         cards = createShuffledDeck()
