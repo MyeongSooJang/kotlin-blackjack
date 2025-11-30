@@ -1,0 +1,17 @@
+package domain
+
+class Players(val players: List<Player>) {
+
+    fun dealCard(cards: List<Card>) {
+        players.forEachIndexed { index, player ->
+            player.receiveCard(cards[index])
+        }
+    }
+
+    fun size() = players.size
+
+    fun initialCardsResult(): Map<String, List<Card>> =
+        players.associate { player ->
+            player.name to player.showCards()
+        }
+}
