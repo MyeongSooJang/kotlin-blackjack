@@ -7,6 +7,6 @@ data class Card(
     operator fun plus(other: Card): PlusResult = PlusResult(other.rank.value + this.rank.value)
 
     override fun toString(): String {
-        return "$shape$rank"
+        return "${rank.korean}${shape.value}"
     }
 }
