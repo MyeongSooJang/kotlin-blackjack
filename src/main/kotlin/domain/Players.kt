@@ -14,4 +14,8 @@ class Players(val players: List<Player>) {
         players.associate { player ->
             player.name to player.showCards()
         }
+
+    fun searchPlayer(name: String): Player? {
+        return players.find{ it.name == name }
+    }
 }
