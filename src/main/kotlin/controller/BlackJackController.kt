@@ -1,6 +1,5 @@
 package controller
 
-import constant.Message.NO_SEARCH_PLAYER_MESSAGE
 import domain.BettingMoneyParser
 import domain.PlayerAction
 import service.BlackJackService
@@ -28,12 +27,15 @@ class BlackJackController {
             val player = service.searchPlayerByName(players, name)
             var action = inputView.readWantsToHit(player.name)
             while (PlayerAction.HIT == action) {
-                service.continueDrawTurn(player = player, dealer = dealer)
+                val cardsResult =
+                    service.continuePlayerDrawTurn(player = player, dealer = dealer)
+                outputView.showFinalPlayerCards(player)
+                if (service.checkBust(cardsResult)) break;
                 action = inputView.readWantsToHit(player.name)
             }
-            outputView.showFinalPlayerCards(player)
-
         }
+        service.continueDealerDrawTurn(dealer = dealer)
+        outputView.showFinalDealer(dealer = dealer)
     }
 
 

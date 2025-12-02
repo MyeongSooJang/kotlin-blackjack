@@ -17,6 +17,6 @@ data class PlusResult(var value: Int) {
         }
 
     operator fun plus(input: Card): PlusResult = PlusResult(this.value + input.rank.value)
-
     operator fun plus(input: PlusResult): PlusResult = PlusResult(this.value + input.value)
+    operator fun compareTo(input: Int) = value.compareTo(input)
 }

@@ -7,4 +7,5 @@ object Constant {
     const val DECK_CARD_COUNT = 52
     const val FIRST_CARD_COUNT = 2
     const val BETTING_MONEY_MIN = 1000
+    const val DEALER_HIT_NUMBER = 16
 }

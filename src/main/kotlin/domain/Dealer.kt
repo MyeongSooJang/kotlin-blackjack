@@ -24,7 +24,7 @@ class Dealer
         return cards
     }
 
-    fun dealToSelf() = cards.add(deck.giveCard())
+    fun dealToSelf() = cards.add(drawCard())
 
     fun showDealerPlusResult(): PlusResult {
         return PlusResult(cards)

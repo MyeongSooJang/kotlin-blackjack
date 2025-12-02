@@ -1,12 +1,13 @@
 package service
 
+import constant.Constant
 import constant.Message.NO_SEARCH_PLAYER_MESSAGE
 import domain.BettingMoney
 import domain.Dealer
 import domain.Deck
 import domain.Player
-import domain.PlayerAction
 import domain.Players
+import domain.PlusResult
 import view.InputView
 
 class BlackJackService {
@@ -44,8 +45,21 @@ class BlackJackService {
             ?: throw IllegalArgumentException(String.format(NO_SEARCH_PLAYER_MESSAGE, name))
 
 
-    fun continueDrawTurn(
+    fun continuePlayerDrawTurn(
         dealer: Dealer,
         player: Player
-    ) = player.receiveCard(dealer.drawCard())
+    ): PlusResult {
+        player.receiveCard(dealer.drawCard())
+        return player.showPlusResult()
+    }
+
+    fun checkBust(cardsResult: PlusResult): Boolean =
+        cardsResult > Constant.BLACKJACK_BUST_NUMBER
+
+    fun continueDealerDrawTurn(dealer: Dealer) {
+        val result = dealer.showDealerPlusResult()
+        while (result <= Constant.DEALER_HIT_NUMBER) {
+            dealer.dealToSelf()
+        }
+    }
 }

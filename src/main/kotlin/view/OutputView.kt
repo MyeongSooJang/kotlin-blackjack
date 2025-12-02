@@ -16,4 +16,8 @@ class OutputView {
     fun showFinalPlayerCards(player: Player) {
         println(player.name + " : " + player.showCards())
     }
+
+    fun showFinalDealer(dealer: Dealer){
+        println("딜러 : " + dealer.showCards())
+    }
 }

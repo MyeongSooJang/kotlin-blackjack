@@ -16,12 +16,12 @@ enum class Rank(
     JACK(10,"J"),
     QUEEN(10,"Q"),
     KING(10,"K"),
-    ACE(1,"A");
+    ACE(11,"A");
 
     operator fun plus(rank: Rank): Int = value + rank.value
     operator fun plus(number: Int): Int = value + number
 
     fun changeAceValue() {
-        ACE.value = 11
+        ACE.value = 1
     }
 }
