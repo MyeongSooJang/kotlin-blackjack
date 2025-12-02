@@ -8,5 +8,5 @@ object Message {
     val INCORRECT_PLAYER_NAME_LENGTH_MESSAGE = "플레이어의 이름은 ${Constant.PLAYER_NAME_RANGE.first}에서 " +
             "${Constant.PLAYER_NAME_RANGE.last}까지 가능합니다"
     val INCORRECT_BETTING_MONEY_MESSAGE = "올바른 베팅금액을 입력해주세요(최소 금액 : ${Constant.BETTING_MONEY_MIN}원)"
-
+    const val NO_SEARCH_PLAYER_MESSAGE = "해당하는 이름의 Player가 존재하지 않습니다"
 }

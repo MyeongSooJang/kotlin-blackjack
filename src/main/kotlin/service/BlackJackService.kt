@@ -1,9 +1,11 @@
 package service
 
+import constant.Message.NO_SEARCH_PLAYER_MESSAGE
 import domain.BettingMoney
 import domain.Dealer
 import domain.Deck
 import domain.Player
+import domain.PlayerAction
 import domain.Players
 import view.InputView
 
@@ -23,7 +25,10 @@ class BlackJackService {
         return Dealer(newDeck)
     }
 
-    fun shareInitialCards(players: Players, dealer: Dealer) {
+    fun shareInitialCards(
+        players: Players,
+        dealer: Dealer
+    ) {
         repeat(2) {
             val cards = dealer.drawCards(players.size())
             players.dealCard(cards)
@@ -31,5 +36,16 @@ class BlackJackService {
         }
     }
 
+    fun searchPlayerByName(
+        players: Players,
+        name: String
+    ) =
+        players.searchPlayer(name)
+            ?: throw IllegalArgumentException(String.format(NO_SEARCH_PLAYER_MESSAGE, name))
 
+
+    fun continueDrawTurn(
+        dealer: Dealer,
+        player: Player
+    ) = player.receiveCard(dealer.drawCard())
 }
