@@ -9,4 +9,5 @@ object Message {
             "${Constant.PLAYER_NAME_RANGE.last}까지 가능합니다"
     val INCORRECT_BETTING_MONEY_MESSAGE = "올바른 베팅금액을 입력해주세요(최소 금액 : ${Constant.BETTING_MONEY_MIN}원)"
     const val NO_SEARCH_PLAYER_MESSAGE = "해당하는 이름의 Player가 존재하지 않습니다"
+    const val DEALER_DRAW_MESSAGE = "딜러는 16이하라 한장의 카드를 더 받았습니다."
 }

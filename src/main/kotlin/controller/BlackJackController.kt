@@ -34,9 +34,19 @@ class BlackJackController {
                 action = inputView.readWantsToHit(player.name)
             }
         }
-        service.continueDealerDrawTurn(dealer = dealer)
-        outputView.showFinalDealer(dealer = dealer)
-    }
+        var dealerDrawCheck = service.checkDealerResult(dealer)
 
+        while (dealerDrawCheck) {
+            outputView.showDealerDraw();
+            service.dealerDraw(dealer)
+            outputView.showCardsExceptHidden(dealer)
+            dealerDrawCheck = service.checkDealerResult(dealer)
+        }
+        outputView.showFinalDealer(dealer)
+        outputView.showFinalPlayers(players)
+
+        val gameResult = service.checkWinners(players = players,dealer = dealer)
+        outputView
+    }
 
 }

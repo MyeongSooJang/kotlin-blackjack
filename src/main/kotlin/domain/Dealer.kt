@@ -30,11 +30,19 @@ class Dealer
         return PlusResult(cards)
     }
 
-    fun showOneCard() = cards[0]
+    fun showOneCard() = cards[1]
 
-    fun showCards(): List<Card> = cards
+    fun showCardsExceptHidden(): List<Card> = cards.subList(1, cards.size)
+
+    fun showAllCards(): List<Card> = cards
 
     fun hit(): Card = deck.giveCard()
 
     fun receiveCard(card: Card) = cards.add(card)
+
+    fun compareToPlayer(player: Player): GameResult {
+        val playerResult = player.showPlusResult()
+        return playerResult.compareToDealer(showDealerPlusResult())
+    }
+
 }

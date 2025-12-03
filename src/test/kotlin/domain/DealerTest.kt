@@ -1,7 +1,6 @@
 package domain
 
 import io.kotest.matchers.shouldBe
-import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatCode
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import kotlin.test.Test
@@ -69,7 +68,7 @@ class DealerTest {
 
         dealer.cards = dealerCard
 
-        val hasCards = dealer.showCards()
+        val hasCards = dealer.showAllCards()
         hasCards.containsAll(dealerCard) shouldBe true
     }
 

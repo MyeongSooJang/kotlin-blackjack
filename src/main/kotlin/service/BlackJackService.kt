@@ -5,6 +5,7 @@ import constant.Message.NO_SEARCH_PLAYER_MESSAGE
 import domain.BettingMoney
 import domain.Dealer
 import domain.Deck
+import domain.GameResult
 import domain.Player
 import domain.Players
 import domain.PlusResult
@@ -56,10 +57,10 @@ class BlackJackService {
     fun checkBust(cardsResult: PlusResult): Boolean =
         cardsResult > Constant.BLACKJACK_BUST_NUMBER
 
-    fun continueDealerDrawTurn(dealer: Dealer) {
-        val result = dealer.showDealerPlusResult()
-        while (result <= Constant.DEALER_HIT_NUMBER) {
-            dealer.dealToSelf()
-        }
-    }
+    fun checkDealerResult(dealer: Dealer): Boolean = dealer.showDealerPlusResult() <= Constant.DEALER_HIT_NUMBER
+
+    fun dealerDraw(dealer: Dealer) = dealer.receiveCard(dealer.drawCard())
+
+    fun checkWinners(players: Players, dealer: Dealer): Map<String, GameResult> = players.compareToDealer(dealer)
+
 }
