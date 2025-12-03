@@ -32,7 +32,8 @@ class BlackJackController {
 
                 outputView.showCards(player)
 
-                if (service.checkBust(cardsResult)) break;
+                if (service.checkBust(cardsResult)) break
+                if (cardsResult.value == 21) break
                 action = inputView.readWantsToHit(player.name)
             }
         }

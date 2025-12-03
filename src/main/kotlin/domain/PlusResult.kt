@@ -8,10 +8,20 @@ data class PlusResult(var value: Int) {
     }
 
     companion object {
+        private fun calculateValue(cards: MutableList<Card>): Int {
+            var sum = cards.sumOf { it.rank.value }
+            val aceCount = cards.count { it.rank == Rank.ACE }
 
+            var acesToChange = aceCount
+            while (sum > 21 && acesToChange > 0) {
+                sum -= 10
+                acesToChange--
+            }
+            return sum
+        }
     }
 
-    constructor(cards: MutableList<Card>) : this( cards.sumOf { it.rank.value }) {}
+    constructor(cards: MutableList<Card>) : this(calculateValue(cards))
 
     fun compareToDealer(dealerResult: PlusResult): GameResult =
         when {

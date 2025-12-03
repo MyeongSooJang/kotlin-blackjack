@@ -1,5 +1,6 @@
 package domain
 
+import constant.Constant
 import constant.Constant.DECK_CARD_COUNT
 
 class Dealer
@@ -42,7 +43,22 @@ class Dealer
 
     fun compareToPlayer(player: Player): GameResult {
         val playerResult = player.showPlusResult()
-        return playerResult.compareToDealer(showDealerPlusResult())
+        val dealerResult = showDealerPlusResult()
+
+        val playerBust = playerResult > Constant.BLACKJACK_BUST_NUMBER
+        val dealerBust = dealerResult > Constant.BLACKJACK_BUST_NUMBER
+
+        val playerBlackjack = player.showCards().size == 2 && playerResult.value == Constant.BLACKJACK_BUST_NUMBER
+        val dealerBlackjack = cards.size == 2 && dealerResult.value == Constant.BLACKJACK_BUST_NUMBER
+
+        return when {
+            playerBust -> GameResult.LOSER
+            dealerBust -> GameResult.WINNER
+            playerBlackjack && dealerBlackjack -> GameResult.DRAW
+            playerBlackjack -> GameResult.BLACKJACK
+            dealerBlackjack -> GameResult.LOSER
+            else -> playerResult.compareToDealer(dealerResult)
+        }
     }
 
 }
