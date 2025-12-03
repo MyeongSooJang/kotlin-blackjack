@@ -22,5 +22,6 @@ class Players(val players: List<Player>) {
             player.name to dealer.compareToPlayer(player)
         }
 
+    fun names(): List<String> = players.map { it.name }
 
 }

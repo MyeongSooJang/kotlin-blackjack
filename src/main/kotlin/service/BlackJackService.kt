@@ -14,10 +14,12 @@ import view.InputView
 class BlackJackService {
     private val view = InputView()
 
-    fun createBettingMoney(bettings: List<Int>): List<BettingMoney> =
-        bettings.map { money ->
-            BettingMoney(money)
-        }.toList()
+    fun createBettingMoney(
+        players: Players,
+        betting: List<Int>
+    ): List<BettingMoney> =
+        players.names().zip(betting)
+            .map { (name, amount) -> BettingMoney(name, amount) }
 
     fun createPlayers(names: List<String>): Players =
         Players(names.map { name -> Player(name) }.toList())
@@ -62,5 +64,19 @@ class BlackJackService {
     fun dealerDraw(dealer: Dealer) = dealer.receiveCard(dealer.drawCard())
 
     fun checkWinners(players: Players, dealer: Dealer): Map<String, GameResult> = players.compareToDealer(dealer)
+
+    fun calculateBets(
+        gameResult: Map<String, GameResult>,
+        playerBets: List<BettingMoney>
+    ): Map<String, Int> =
+        gameResult.mapValues { (name, result) ->
+            playerBets
+                .filter { it.name == name }
+                .sumOf { result.calculateBets(it) }
+        }
+
+    fun calculateDealer(betResult: Map<String, Int>) =
+        betResult.values.sum()
+
 
 }

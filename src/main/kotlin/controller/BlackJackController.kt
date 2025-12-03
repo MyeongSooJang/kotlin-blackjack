@@ -16,7 +16,7 @@ class BlackJackController {
         val players = service.createPlayers(names)
 
         val moneyAmounts = BettingMoneyParser(view = inputView, names = names).parseBettingMoney()
-        val playerBets = service.createBettingMoney(moneyAmounts)
+        val playerBets = service.createBettingMoney(players, moneyAmounts)
         val dealer = service.createDealer()
 
         inputView.showStartMessage(names)
@@ -29,7 +29,9 @@ class BlackJackController {
             while (PlayerAction.HIT == action) {
                 val cardsResult =
                     service.continuePlayerDrawTurn(player = player, dealer = dealer)
-                outputView.showFinalPlayerCards(player)
+
+                outputView.showCards(player)
+
                 if (service.checkBust(cardsResult)) break;
                 action = inputView.readWantsToHit(player.name)
             }
@@ -46,7 +48,9 @@ class BlackJackController {
         outputView.showFinalPlayers(players)
 
         val gameResult = service.checkWinners(players = players,dealer = dealer)
-        outputView
+        val betResult = service.calculateBets(gameResult, playerBets)
+        val dealerBetResult = service.calculateDealer(betResult)
+        outputView.showBetResult(dealerBetResult, betResult)
     }
 
 }

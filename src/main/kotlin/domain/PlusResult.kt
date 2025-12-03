@@ -7,6 +7,10 @@ data class PlusResult(var value: Int) {
         }
     }
 
+    companion object {
+
+    }
+
     constructor(cards: MutableList<Card>) : this( cards.sumOf { it.rank.value }) {}
 
     fun compareToDealer(dealerResult: PlusResult): GameResult =
