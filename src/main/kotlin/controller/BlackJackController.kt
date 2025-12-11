@@ -13,9 +13,10 @@ class BlackJackController {
 
     fun run() {
         val names = inputView.readNames()
-        val players = service.createPlayers(names)
+        val bets = inputView.readBettingMoney(names)
+        val players = service.createPlayers(names, bets)
 
-        val moneyAmounts = BettingMoneyParser(view = inputView, names = names).parseBettingMoney()
+
         val playerBets = service.createBettingMoney(players, moneyAmounts)
         val dealer = service.createDealer()
 

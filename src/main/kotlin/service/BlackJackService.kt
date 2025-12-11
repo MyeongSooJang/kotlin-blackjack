@@ -21,8 +21,12 @@ class BlackJackService {
         players.names().zip(betting)
             .map { (name, amount) -> BettingMoney(name, amount) }
 
-    fun createPlayers(names: List<String>): Players =
-        Players(names.map { name -> Player(name) }.toList())
+    fun createPlayers(names: List<String>,
+                      bets: List<BettingMoney>)
+    : Players {
+        val playerList = names.zip(bets){name, bet -> Player(name,bet)}
+        return Players(playerList)
+    }
 
     fun createDealer(): Dealer {
         val newDeck = Deck()

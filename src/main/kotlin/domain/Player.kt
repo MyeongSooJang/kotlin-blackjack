@@ -2,7 +2,10 @@ package domain
 
 import constant.Constant.PLAYER_NAME_RANGE
 
-class Player(val name: String) {
+class Player(
+    val name: String,
+    val bettingMoney: BettingMoney
+) {
     private val hand = mutableListOf<Card>()
 
     init {
