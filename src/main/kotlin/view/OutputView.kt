@@ -1,9 +1,7 @@
 package view
 
 import constant.Message
-import domain.BettingMoney
 import domain.Dealer
-import domain.GameResult
 import domain.Player
 import domain.Players
 
@@ -21,13 +19,8 @@ class OutputView {
         println()
     }
 
-    fun showFinalPlayerCards(player: Player) =
-        println(player.name + " : " + player.showCards() + " - " + player.showPlusResult().value)
-
-
     fun showFinalDealer(dealer: Dealer) =
-        println("딜러 : " + dealer.showAllCards() + " - " + dealer.showDealerPlusResult().value)
-
+        println("딜러 : " + dealer.showAllCards() + " - 결과: " + dealer.calculateHand().value)
 
     fun showDealerDraw() {
         println()
@@ -42,19 +35,19 @@ class OutputView {
     fun showFinalPlayers(players: Players) =
         players.playersResult().forEach { (key, value) ->
             println(
-                "$key : $value - " + players.searchPlayer(key)
+                "$key : $value - 결과: " + players.searchPlayer(key)
                     ?.showPlusResult()?.value
             )
         }
 
     fun showBetResult(
         dealerBetResult: Int,
-        betResult: Map<String, Int>
+        betResult: Map<Player, Int>
     ) {
         println()
         println("## 최종 수익")
         println("딜러: $dealerBetResult")
-        betResult.forEach { (key, value) -> println("$key: $value") }
+        betResult.forEach { (player, bettingResult) -> println("${player.name}: $bettingResult") }
     }
 
 }

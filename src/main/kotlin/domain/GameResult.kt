@@ -8,10 +8,9 @@ enum class GameResult(val value: String) {
 
     fun calculateBets(bettingMoney: BettingMoney): Int =
         when (this) {
-            BLACKJACK -> bettingMoney.win()
-            WINNER -> bettingMoney.amount
+            BLACKJACK -> bettingMoney.blackJack()
+            WINNER -> bettingMoney.win()
             DRAW -> bettingMoney.draw()
             LOSER -> bettingMoney.lose()
         }
-
 }

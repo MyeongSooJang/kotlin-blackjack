@@ -53,9 +53,9 @@ class DealerTest {
             Card(shape = Shape.Spades, rank = Rank.SIX)
         ).toMutableList()
 
-        dealer.cards = dealerCard
+        dealer.hand = dealerCard
 
-        dealer.showDealerPlusResult().value shouldBe 12
+        dealer.calculateHand().value shouldBe 12
     }
 
     @Test
@@ -66,7 +66,7 @@ class DealerTest {
             Card(shape = Shape.Spades, rank = Rank.SIX)
         ).toMutableList()
 
-        dealer.cards = dealerCard
+        dealer.hand = dealerCard
 
         val hasCards = dealer.showAllCards()
         hasCards.containsAll(dealerCard) shouldBe true

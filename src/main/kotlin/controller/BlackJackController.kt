@@ -1,6 +1,6 @@
 package controller
 
-import domain.PlayerAction
+import domain.Action
 import service.BlackJackService
 import view.InputView
 import view.OutputView
@@ -25,7 +25,7 @@ class BlackJackController {
             val isBlackJack = service.checkBlackJack(player)
             if (!isBlackJack) {
                 var action = inputView.readWantsToHit(player.name)
-                while (PlayerAction.HIT == action) {
+                while (Action.HIT == action) {
                     service.playerDraw(player = player, dealer = dealer)
                     outputView.showCards(player)
 
@@ -37,33 +37,21 @@ class BlackJackController {
                 }
             }
         }
+        var dealerDrawCheck = service.checkDealerResult(dealer)
 
-
-
-
-
-
-//
-//                if (cardsResult.value == 21) break
-//                action = inputView.readWantsToHit(player.name)
-//            }
-//        }
-//        var dealerDrawCheck = service.checkDealerResult(dealer)
-//
-//        while (dealerDrawCheck) {
-//            outputView.showDealerDraw();
-//            service.dealerDraw(dealer)
-//            outputView.showCardsExceptHidden(dealer)
-//            dealerDrawCheck = service.checkDealerResult(dealer)
-//        }
-//        outputView.showFinalDealer(dealer)
-//        outputView.showFinalPlayers(players)
-//
-//        val gameResult = service.checkWinners(players = players,dealer = dealer)
-//        val betResult = service.calculateBets(gameResult, bets)
-//        val dealerBetResult = service.calculateDealer(betResult)
-//        outputView.showBetResult(dealerBetResult, betResult)
-//    }
-
-            }
+        while (dealerDrawCheck) {
+            outputView.showDealerDraw()
+            service.dealerDraw(dealer)
+            outputView.showCardsExceptHidden(dealer)
+            dealerDrawCheck = service.checkDealerResult(dealer)
         }
+
+        outputView.showFinalDealer(dealer)
+        outputView.showFinalPlayers(players)
+
+        val gameResult = service.checkWinners(players = players, dealer = dealer)
+        val betResult = service.calculateBets(gameResult)
+        val dealerBetResult = service.calculateDealer(betResult)
+        outputView.showBetResult(dealerBetResult, betResult)
+    }
+}

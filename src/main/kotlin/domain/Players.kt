@@ -17,11 +17,8 @@ class Players(val players: List<Player>) {
 
     fun searchPlayer(name: String): Player? = players.find { it.name == name }
 
-    fun compareToDealer(dealer: Dealer): Map<String, GameResult> =
+    fun compareToDealer(dealer: Dealer): Map<Player, GameResult> =
         players.associate { player ->
-            player.name to dealer.compareToPlayer(player)
+            player to dealer.compareToPlayer(player)
         }
-
-    fun names(): List<String> = players.map { it.name }
-
 }

@@ -7,7 +7,7 @@ class Dealer
     (
     var deck: Deck,
 ) {
-    var cards = mutableListOf<Card>()
+    var hand = mutableListOf<Card>()
 
     init {
         require(deck.size() == DECK_CARD_COUNT) {
@@ -25,31 +25,31 @@ class Dealer
         return cards
     }
 
-    fun dealToSelf() = cards.add(drawCard())
+    fun dealToSelf() = hand.add(drawCard())
 
-    fun showDealerPlusResult(): PlusResult {
-        return PlusResult(cards)
+    fun calculateHand(): PlusResult {
+        return PlusResult(hand)
     }
 
-    fun showOneCard() = cards[1]
+    fun showOneCard() = hand[1]
 
-    fun showCardsExceptHidden(): List<Card> = cards.subList(1, cards.size)
+    fun showCardsExceptHidden(): List<Card> = hand.subList(1, hand.size)
 
-    fun showAllCards(): List<Card> = cards
+    fun showAllCards(): List<Card> = hand
 
-    fun hit(): Card = deck.giveCard()
+    fun checkBlackJack(): Boolean = calculateHand() == PlusResult(Constant.BLACKJACK_NUMBER)
 
-    fun receiveCard(card: Card) = cards.add(card)
+    fun receiveCard(card: Card) = hand.add(card)
 
     fun compareToPlayer(player: Player): GameResult {
-        val playerResult = player.showPlusResult()
-        val dealerResult = showDealerPlusResult()
+        val playerResult = player.calculateHand()
+        val dealerResult = calculateHand()
 
         val playerBust = playerResult > Constant.BLACKJACK_NUMBER
         val dealerBust = dealerResult > Constant.BLACKJACK_NUMBER
 
-        val playerBlackjack = player.showCards().size == 2 && playerResult.value == Constant.BLACKJACK_NUMBER
-        val dealerBlackjack = cards.size == 2 && dealerResult.value == Constant.BLACKJACK_NUMBER
+        val playerBlackjack = player.checkBlackJack()
+        val dealerBlackjack = checkBlackJack()
 
         return when {
             playerBust -> GameResult.LOSER
@@ -57,7 +57,9 @@ class Dealer
             playerBlackjack && dealerBlackjack -> GameResult.DRAW
             playerBlackjack -> GameResult.BLACKJACK
             dealerBlackjack -> GameResult.LOSER
-            else -> playerResult.compareToDealer(dealerResult)
+            playerResult > dealerResult -> GameResult.WINNER
+            playerResult < dealerResult -> GameResult.LOSER
+            else -> GameResult.DRAW
         }
     }
 
