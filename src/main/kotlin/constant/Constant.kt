@@ -1,7 +1,7 @@
 package constant
 
 object Constant {
-    const val BLACKJACK_BUST_NUMBER = 21
+    const val BLACKJACK_NUMBER = 21
     val PLAYER_NAME_RANGE = 1..5
     const val NAME_DELIMITER = ","
     const val DECK_CARD_COUNT = 52

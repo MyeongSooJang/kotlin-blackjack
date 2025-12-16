@@ -20,14 +20,15 @@ class InputView {
             println(String.format(BETTING_MONEY_VIEW_MESSAGE, name))
             BettingMoneyParser.parse(readln())
         }.toList()
+
+    fun showStartMessage(names: List<String>) {
+        println("딜러와 " + names.joinToString(", ") + "에게 2장의 카드를 나누었습니다.")
+    }
+
+    fun readWantsToHit(name: String): PlayerAction {
+        println(String.format(HIT_VIEW_MESSAGE, name))
+        return PlayerAction.from(readln())
+    }
 }
 
-fun showStartMessage(names: List<String>) {
-    println("딜러와 " + names.joinToString(", ") + "에게 2장의 카드를 나누었습니다.")
-}
 
-fun readWantsToHit(name: String): PlayerAction {
-    println(String.format(HIT_VIEW_MESSAGE, name))
-    return PlayerAction.from(readln())
-}
-}

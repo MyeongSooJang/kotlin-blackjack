@@ -1,6 +1,5 @@
 package controller
 
-import domain.BettingMoneyParser
 import domain.PlayerAction
 import service.BlackJackService
 import view.InputView
@@ -15,44 +14,56 @@ class BlackJackController {
         val names = inputView.readNames()
         val bets = inputView.readBettingMoney(names)
         val players = service.createPlayers(names, bets)
-
-
-        val playerBets = service.createBettingMoney(players, moneyAmounts)
         val dealer = service.createDealer()
-
         inputView.showStartMessage(names)
+
         service.shareInitialCards(players = players, dealer = dealer)
         outputView.showInitialCards(players = players, dealer = dealer)
 
         names.map { name ->
             val player = service.searchPlayerByName(players, name)
-            var action = inputView.readWantsToHit(player.name)
-            while (PlayerAction.HIT == action) {
-                val cardsResult =
-                    service.continuePlayerDrawTurn(player = player, dealer = dealer)
+            val isBlackJack = service.checkBlackJack(player)
+            if (!isBlackJack) {
+                var action = inputView.readWantsToHit(player.name)
+                while (PlayerAction.HIT == action) {
+                    service.playerDraw(player = player, dealer = dealer)
+                    outputView.showCards(player)
 
-                outputView.showCards(player)
+                    val plusResult = service.calculateHand(player)
 
-                if (service.checkBust(cardsResult)) break
-                if (cardsResult.value == 21) break
-                action = inputView.readWantsToHit(player.name)
+                    if (service.checkBust(plusResult)) break
+
+                    action = inputView.readWantsToHit(player.name)
+                }
             }
         }
-        var dealerDrawCheck = service.checkDealerResult(dealer)
 
-        while (dealerDrawCheck) {
-            outputView.showDealerDraw();
-            service.dealerDraw(dealer)
-            outputView.showCardsExceptHidden(dealer)
-            dealerDrawCheck = service.checkDealerResult(dealer)
+
+
+
+
+
+//
+//                if (cardsResult.value == 21) break
+//                action = inputView.readWantsToHit(player.name)
+//            }
+//        }
+//        var dealerDrawCheck = service.checkDealerResult(dealer)
+//
+//        while (dealerDrawCheck) {
+//            outputView.showDealerDraw();
+//            service.dealerDraw(dealer)
+//            outputView.showCardsExceptHidden(dealer)
+//            dealerDrawCheck = service.checkDealerResult(dealer)
+//        }
+//        outputView.showFinalDealer(dealer)
+//        outputView.showFinalPlayers(players)
+//
+//        val gameResult = service.checkWinners(players = players,dealer = dealer)
+//        val betResult = service.calculateBets(gameResult, bets)
+//        val dealerBetResult = service.calculateDealer(betResult)
+//        outputView.showBetResult(dealerBetResult, betResult)
+//    }
+
+            }
         }
-        outputView.showFinalDealer(dealer)
-        outputView.showFinalPlayers(players)
-
-        val gameResult = service.checkWinners(players = players,dealer = dealer)
-        val betResult = service.calculateBets(gameResult, playerBets)
-        val dealerBetResult = service.calculateDealer(betResult)
-        outputView.showBetResult(dealerBetResult, betResult)
-    }
-
-}

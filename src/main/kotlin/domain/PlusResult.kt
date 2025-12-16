@@ -30,6 +30,9 @@ data class PlusResult(var value: Int) {
             else -> GameResult.DRAW
         }
 
+    fun checkBlackJack(cards: MutableList<Card>): Boolean = calculateValue(cards) == 21
+
+
     operator fun plus(input: Card): PlusResult = PlusResult(this.value + input.rank.value)
     operator fun plus(input: PlusResult): PlusResult = PlusResult(this.value + input.value)
     operator fun compareTo(input: Int) = value.compareTo(input)

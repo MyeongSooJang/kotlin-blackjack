@@ -45,11 +45,11 @@ class Dealer
         val playerResult = player.showPlusResult()
         val dealerResult = showDealerPlusResult()
 
-        val playerBust = playerResult > Constant.BLACKJACK_BUST_NUMBER
-        val dealerBust = dealerResult > Constant.BLACKJACK_BUST_NUMBER
+        val playerBust = playerResult > Constant.BLACKJACK_NUMBER
+        val dealerBust = dealerResult > Constant.BLACKJACK_NUMBER
 
-        val playerBlackjack = player.showCards().size == 2 && playerResult.value == Constant.BLACKJACK_BUST_NUMBER
-        val dealerBlackjack = cards.size == 2 && dealerResult.value == Constant.BLACKJACK_BUST_NUMBER
+        val playerBlackjack = player.showCards().size == 2 && playerResult.value == Constant.BLACKJACK_NUMBER
+        val dealerBlackjack = cards.size == 2 && dealerResult.value == Constant.BLACKJACK_NUMBER
 
         return when {
             playerBust -> GameResult.LOSER

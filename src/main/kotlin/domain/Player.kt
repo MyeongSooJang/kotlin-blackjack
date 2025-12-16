@@ -1,5 +1,6 @@
 package domain
 
+import constant.Constant
 import constant.Constant.PLAYER_NAME_RANGE
 
 class Player(
@@ -23,4 +24,8 @@ class Player(
     fun receiveCard(card: Card) = hand.add(card)
 
     fun showPlusResult() : PlusResult = PlusResult(hand)
+
+    fun calculateHand() : PlusResult = PlusResult(hand)
+
+    fun checkBlackJack() : Boolean =  calculateHand() ==  PlusResult(Constant.BLACKJACK_NUMBER)
 }
