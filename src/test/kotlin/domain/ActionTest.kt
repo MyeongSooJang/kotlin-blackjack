@@ -6,7 +6,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class ActionTest {
-//   정상 케이스
+//   정상 케이스 5개
 
     @Test
     fun y를_매개변수로_받게_되면_정상적으로_생성이된다() {
@@ -38,7 +38,7 @@ class ActionTest {
         assertEquals(Action.HIT, actionHit)
     }
 
-    //  에러 케이스
+    //  에러 케이스 9개
     @Test
     fun yes를_매개변수로_받게_되면_예외를_발생시킨다() {
         assertThrows<IllegalArgumentException> {
@@ -102,7 +102,7 @@ class ActionTest {
         }
     }
 
-    // ========== 예외 메시지 검증 ==========
+    // ========== 예외 메시지 검증 1개 ==========
     @Test
     fun IllegalArgumentException_발생시_올바른_메시지_포함() {
         val exception = assertThrows<IllegalArgumentException> {

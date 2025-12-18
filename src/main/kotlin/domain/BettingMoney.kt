@@ -12,8 +12,8 @@ data class BettingMoney(val amount: Int) {
     operator fun plus(bet: BettingMoney): Int = amount + bet.amount
     operator fun minus(int: Int): Int = amount - int
 
-    fun blackJack(): Int = (amount * 1.5).toInt()
-    fun win(): Int = amount
-    fun draw(): Int = 0
-    fun lose(): Int = -amount
+    fun blackJackPrize(): Int = (amount * 1.5).toInt()
+    fun winPrize(): Int = amount
+    fun drawPrize(): Int = 0
+    fun losePrize(): Int = -amount
 }
